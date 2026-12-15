@@ -65,7 +65,7 @@ int	dup_buffer(t_game *game, int fd)
 	while (++count_len >= 0)
 	{
 		if (skip_empty(&line, fd, buffer, game) == -1)
-			return (1);
+			return (get_next_line(-1), 1);
 		if (!line)
 			break ;
 		if (find_start_map(line) && buffer == &game->config)
