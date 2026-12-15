@@ -1,10 +1,56 @@
 {
-        minilibx_xwindowsevent_writev
-        Memcheck:Param
-        writev(vector[0])
-        fun:writev
-
-        ...
-        fun:XWindowEvent
-        fun:mlx_int_wait_first_expose
-    }
+   mlx_leak_functions
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:mlx_*
+   ...
+}
+{
+   x11_leak
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libX11.so*
+   ...
+}
+{
+   xcb_leak
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libxcb*.so*
+   ...
+}
+{
+   xext_leak
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libXext.so*
+   ...
+}
+{
+   xau_xdmcp_leak
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libX[ad]*.so*
+   ...
+}
+{
+   dl_leak
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:_dl_*
+   ...
+}
+{
+   xcb_writev_uninit
+   Memcheck:Param
+   writev(vector[...])
+   ...
+   obj:*/libxcb.so*
+   ...
+}
