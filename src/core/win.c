@@ -59,10 +59,12 @@ int	run_win_mlx(t_game *game)
 	init_graphics(game);
 	mlx_hook(game->win_ptr, 2, 1L << 0, (void *)handle_keypressed, game);
 	mlx_hook(game->win_ptr, 3, 1L << 1, (void *)handle_keyrelease, game);
-	mlx_mouse_hide(game->mlx_ptr, game->win_ptr);
 	if (BONUS)
+	{
+		mlx_mouse_hide(game->mlx_ptr, game->win_ptr);
 		mlx_hook(game->win_ptr, MotionNotify, PointerMotionMask,
 			(void *)mouse_handler, game);
+	}
 	mlx_hook(game->win_ptr, 17, 9, (void *)close_window, game);
 	mlx_loop_hook(game->mlx_ptr, (void *)game_loop, game);
 	mlx_loop(game->mlx_ptr);
