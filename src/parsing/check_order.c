@@ -75,7 +75,8 @@ int	dup_buffer(t_game *game, int fd)
 		}
 		*buffer = expand_map(*buffer, count_len, -1, line);
 		if (!*buffer)
-			return (ft_strfree(*buffer), free(line), close(fd), -1);
+			return (ft_strfree(*buffer), free(line),
+				close(fd), get_next_line(-1), -1);
 	}
 	if (!game->config || !game->map)
 		return (ft_putendl_fd("Error\nempty map or header", 2), 1);
